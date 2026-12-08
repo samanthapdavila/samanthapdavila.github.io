@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Y. Samantha Pérez-Dávila | Profesora investigadora, CIDE</title>
+  <meta name="description" content="Y. Samantha Pérez-Dávila, profesora investigadora del CIDE. Investigación sobre mercados ilegales de drogas, crimen organizado y política de drogas en México y Estados Unidos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink: #1a1714;
+      --ink-soft: #4a453f;
+      --ink-faint: #8a837a;
+      --paper: #f5f2ed;
+      --paper-warm: #ede8e0;
+      --paper-card: #faf8f5;
+      --accent: #8b3a2a;
+      --accent-light: #c4705e;
+      --accent-pale: #f0e4e0;
+      --rule: #d4cdc4;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+      --mono: 'DM Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAVIGATION ─────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(245, 242, 237, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+      padding: 0 48px;
+      height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      padding-top: 56px;
+      background: var(--paper);
+    }
+    .hero-left {
+      background: var(--paper);
+      padding: 56px 36px;
+      display: flex; flex-direction: column; align-items: center;
+      border-right: 1px solid var(--rule);
+      position: sticky; top: 56px; height: calc(100vh - 56px);
+      justify-content: center; overflow-y: auto;
+    }
+    .photo-frame {
+      width: 180px; height: 220px;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeIn 0.8s ease 0.2s forwards;
+    }
+    .photo-frame img, .photo-placeholder {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+    }
+    .photo-placeholder {
+      background: linear-gradient(145deg, #e0d9d0 0%, #cec6bb 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif);
+      font-size: 48px;
+      color: rgba(90,80,70,0.35);
+      border-radius: 2px;
+    }
+    .hero-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--ink);
+      text-align: center;
+      margin-bottom: 5px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.3s forwards;
+    }
+    .hero-title {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--ink-faint);
+      text-align: center;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.4s forwards;
+    }
+    .hero-contact-divider {
+      width: 28px; height: 1px;
+      background: var(--rule); margin: 10px auto 16px;
+    }
+    .hero-social {
+      display: flex; flex-direction: column; gap: 4px; width: 100%;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.5s forwards;
+    }
+    .hero-social a {
+      display: flex; align-items: center; gap: 9px;
+      font-size: 12px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      padding: 5px 8px;
+      border-radius: 3px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .hero-social a:hover { background: var(--paper-warm); color: var(--accent); }
+    .hero-social a svg { width: 13px; height: 13px; flex-shrink: 0; opacity: 0.45; }
+    .cv-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 14px; width: 100%;
+      padding: 9px 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.15s;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.6s forwards;
+    }
+    .cv-btn:hover { background: #722e20; transform: translateY(-1px); }
+    .cv-btn svg { width: 12px; height: 12px; }
+
+    .hero-right {
+      background: var(--paper);
+      padding: 80px 72px;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.2s forwards;
+    }
+    .hero-about-title {
+      font-family: var(--serif);
+      font-size: 40px;
+      font-weight: 300;
+      color: var(--ink);
+      margin-bottom: 28px;
+      line-height: 1.15;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.3s forwards;
+    }
+    .hero-bio {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: var(--ink-soft);
+      font-weight: 300;
+      max-width: 580px;
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.4s forwards;
+    }
+    .hero-bio strong { color: var(--ink); font-weight: 500; }
+    .hero-affiliations {
+      display: flex; flex-direction: column; gap: 10px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.5s forwards;
+    }
+    .affil-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--ink-soft);
+    }
+    .affil-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── SECTION SHELL ──────────────────────────────────── */
+    section { padding: 96px 0; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 48px; }
+    .section-header {
+      display: flex; align-items: baseline; gap: 20px;
+      margin-bottom: 56px;
+    }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .section-rule {
+      flex: 1; height: 1px;
+      background: var(--rule);
+    }
+
+    /* ── RESEARCH ───────────────────────────────────────── */
+    #research { background: var(--paper-card); }
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .research-card {
+      background: var(--paper);
+      padding: 36px 32px;
+      border-top: 3px solid transparent;
+      transition: border-color 0.25s, transform 0.2s;
+      position: relative;
+    }
+    .research-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .research-icon {
+      font-size: 28px;
+      margin-bottom: 18px;
+      display: block;
+    }
+    .research-card h3 {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 400;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+    .research-card p {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.75;
+      font-weight: 300;
+    }
+    .dissertation-banner {
+      margin-top: 48px;
+      background: var(--accent-pale);
+      border-left: 4px solid var(--accent);
+      padding: 32px 40px;
+      display: flex; align-items: center; justify-content: space-between; gap: 32px;
+    }
+    .dissertation-banner h3 {
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .dissertation-banner p {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-style: italic;
+      color: var(--ink);
+      font-weight: 400;
+    }
+    .dissertation-banner span {
+      font-size: 12px;
+      color: var(--ink-faint);
+      font-weight: 300;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ── PUBLICATIONS ───────────────────────────────────── */
+    #publications { background: var(--paper); }
+    .pub-filter {
+      display: flex; gap: 4px; margin-bottom: 40px;
+    }
+    .pub-filter button {
+      padding: 7px 18px;
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid var(--rule);
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pub-filter button.active,
+    .pub-filter button:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #f5f2ed;
+    }
+    .pub-list { display: flex; flex-direction: column; gap: 0; }
+    .pub-item {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 24px;
+      align-items: start;
+      transition: opacity 0.25s;
+    }
+    .pub-year {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-faint);
+      padding-top: 3px;
+    }
+    .pub-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      background: var(--accent-pale);
+      color: var(--accent);
+      border-radius: 2px;
+      margin-bottom: 8px;
+    }
+    .pub-badge.report { background: #e8f0e8; color: #3a6b3a; }
+    .pub-badge.forthcoming { background: #fff4e0; color: #8a5e00; }
+    .pub-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+    .pub-authors {
+      font-size: 13px;
+      color: var(--ink-soft);
+      font-weight: 300;
+      margin-bottom: 4px;
+    }
+    .pub-authors strong { font-weight: 500; color: var(--ink); }
+    .pub-journal {
+      font-size: 13px;
+      color: var(--ink-faint);
+    }
+    .pub-item.hidden { display: none; }
+
+    /* ── POLICY WORK ────────────────────────────────────── */
+    #policy { background: var(--paper-warm); }
+    .affil-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .affil-card {
+      background: var(--paper-card);
+      padding: 36px;
+      border-left: 3px solid var(--accent);
+    }
+    .affil-card h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+    .affil-card .role {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .affil-card p {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.75;
+      font-weight: 300;
+    }
+    .affil-card .dates {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+      margin-top: 14px;
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .project-tag {
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      font-weight: 300;
+    }
+    .project-tag strong {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    /* ── TEACHING ────────────────────────────────────────── */
+    #teaching { background: var(--paper-card); }
+    .teaching-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    .teaching-block h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .course-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--paper-warm);
+    }
+    .course-title {
+      font-size: 14.5px;
+      font-weight: 400;
+      margin-bottom: 3px;
+    }
+    .course-meta {
+      font-size: 12.5px;
+      color: var(--ink-faint);
+      font-family: var(--mono);
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: var(--paper-warm);
+      border-top: 1px solid var(--rule);
+      padding: 40px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-name {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+    .footer-links {
+      display: flex; gap: 28px;
+    }
+    .footer-links a {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ── ANIMATIONS ─────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-left { position: static; height: auto; padding: 60px 32px; border-right: none; border-bottom: 1px solid var(--rule); }
+      .hero-right { padding: 60px 32px; }
+      .research-grid { grid-template-columns: 1fr; }
+      .affil-grid { grid-template-columns: 1fr; }
+      .teaching-grid { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr 1fr; }
+      nav { padding: 0 24px; }
+      .nav-links { gap: 20px; }
+      .container { padding: 0 24px; }
+      .dissertation-banner { flex-direction: column; }
+      footer { flex-direction: column; gap: 20px; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .project-grid { grid-template-columns: 1fr; }
+      .pub-item { grid-template-columns: 1fr; gap: 8px; }
+      .pub-year { padding-top: 0; }
+    }
+
+    .pub-journal a, .pub-title a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); transition: color 0.2s, border-color 0.2s; }
+    .pub-journal a:hover, .pub-title a:hover { color: var(--accent); border-color: var(--accent); }
+    .pub-badge.working { background: #e6ecf3; color: #35557a; }
+    .pub-badge.commentary { background: #efe9f3; color: #5e4a7a; }
+    .pub-filter { flex-wrap: wrap; }
+    .nav-links a.lang { border: 1px solid var(--rule); padding: 3px 9px; border-radius: 2px; }
+    #talks { background: var(--paper); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="#hero" class="nav-name">S. Pérez-Dávila</a>
+    <ul class="nav-links">
+      <li><a href="#research">Investigación</a></li>
+      <li><a href="#publications">Publicaciones</a></li>
+      <li><a href="#policy">Trayectoria</a></li>
+      <li><a href="#teaching">Docencia</a></li>
+      <li><a href="#talks">Ponencias</a></li>
+      <li><a class="lang" href="../" lang="en">EN</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="photo-frame">
+        <img src="../photo.jpeg" alt="Y. Samantha Pérez-Dávila" />
+      </div>
+      <p class="hero-name">Y. Samantha<br>Pérez-Dávila</p>
+      <p class="hero-title">Profesora investigadora · CIDE</p>
+      <div class="hero-contact-divider"></div>
+      <div class="hero-social">
+        <a href="mailto:samanthapdavila@gmail.com">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="13" height="10" rx="1"/><path d="M2 4l6 5 6-5"/></svg>
+          Correo
+        </a>
+        <a href="https://www.linkedin.com/in/samantha-perez-davila/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://scholar.google.com/citations?user=JkbK9OYAAAAJ" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0L1 4v1h1v7H1v1h14v-1h-1V5h1V4L8 0zM4 12V5h2v7H4zm3 0V5h2v7H7zm3 0V5h2v7h-2z"/></svg>
+          Google Scholar
+        </a>
+        <a href="https://orcid.org/0000-0003-1542-5776" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zM5.1 4.6H4V12h1.1V4.6zm-.55-1.8a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4zM8 4.5h2.6c2 0 3.4 1.3 3.4 3.75S12.6 12 10.6 12H8V4.5zm1.1 1v5.5h1.4c1.4 0 2.3-.9 2.3-2.75S11.9 5.5 10.5 5.5H9.1z"/></svg>
+          ORCID
+        </a>
+      </div>
+      <a href="../CV_PerezDavila_academic_ES.pdf" class="cv-btn">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v9M4 7l4 4 4-4M2 13h12"/></svg>
+        Descargar CV
+      </a>
+    </div>
+    <div class="hero-right">
+      <span class="hero-eyebrow">Sobre mí</span>
+      <h1 class="hero-about-title">Política de drogas, mercados ilícitos<br>y crimen organizado</h1>
+      <p class="hero-bio">
+        Soy <strong>profesora investigadora</strong> en la División de Administración Pública del <strong>CIDE</strong> (Centro de Investigación y Docencia Económicas), en la Ciudad de México. Soy <strong>doctora en Análisis de Políticas</strong> por la Pardee RAND Graduate School. Investigo los mercados ilegales de drogas, el crimen organizado y las políticas públicas para atenderlos, sobre todo en México, California y América Latina.
+        <br><br>
+        Mi tesis doctoral analizó la estructura y la economía de los mercados ilegales de cannabis en tres ensayos empíricos. Combino trabajo de campo, estadística y métodos mixtos para generar evidencia útil para la política pública sobre economías ilícitas, violencia, reforma a la política de drogas y seguridad. Antes de regresar al CIDE fui investigadora en la Corporación RAND. Previamente fui coordinadora ejecutiva del Programa de Política de Drogas del CIDE, donde hice investigación y coordiné un diplomado sobre política de drogas, salud y derechos humanos. También soy investigadora asociada del <strong>Niskanen Center</strong>.
+        <br><br>
+        Además trabajo como <strong>consultora independiente en monitoreo y evaluación</strong> de programas de desarrollo internacional en el Caribe, Centroamérica y México. Me especializo en análisis costo-beneficio, matrices de resultados y diseño de evaluaciones con métodos mixtos.
+      </p>
+      <div class="hero-affiliations">
+        <span class="affil-tag"><span class="affil-dot"></span>Profesora investigadora, División de Administración Pública, CIDE</span>
+        <span class="affil-tag"><span class="affil-dot"></span>Doctora en Análisis de Políticas, Pardee RAND Graduate School (2026)</span>
+        <span class="affil-tag"><span class="affil-dot"></span>Investigadora asociada, Niskanen Center</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">01</span>
+        <h2 class="section-title">Investigación</h2>
+        <div class="section-rule"></div>
+      </div>
+      <div class="research-grid">
+        <div class="research-card reveal">
+          <span class="research-icon">⚗</span>
+          <h3>Mercados ilícitos de drogas</h3>
+          <p>Estimación del tamaño de mercado, análisis de cadenas de suministro y participantes, y dinámica de precios en los mercados ilegales de cannabis en Estados Unidos y México. Mi tesis reúne tres ensayos con métodos mixtos sobre la estructura de estos mercados.</p>
+        </div>
+        <div class="research-card reveal">
+          <span class="research-icon">⚖</span>
+          <h3>Crimen organizado y violencia</h3>
+          <p>Evolución, fragmentación y expansión territorial de las organizaciones criminales en México. Mapeo geográfico de la presencia de grupos criminales y su relación con la violencia y las respuestas de seguridad del Estado.</p>
+        </div>
+        <div class="research-card reveal">
+          <span class="research-icon">⊕</span>
+          <h3>Evaluación de programas y M&amp;E</h3>
+          <p>Análisis costo-beneficio, matrices de resultados y diseño de evaluaciones con métodos mixtos para programas laborales, de facilitación comercial y sociales en el Caribe, Centroamérica y México.</p>
+        </div>
+        <div class="research-card reveal">
+          <span class="research-icon">⌖</span>
+          <h3>Seguridad y crimen transnacional</h3>
+          <p>Implicaciones de seguridad del narcotráfico y el crimen organizado transnacional, con énfasis en la relación México-Estados Unidos, la dinámica fronteriza y los efectos de las economías ilícitas en las instituciones y la población civil. Incluye trabajo sobre respuesta transfronteriza a desastres.</p>
+        </div>
+        <div class="research-card reveal">
+          <span class="research-icon">♡</span>
+          <h3>Acceso a la salud y equidad</h3>
+          <p>Barreras de acceso a servicios de salud para comunidades latinas e hispanohablantes en Estados Unidos, incluidos la telesalud, los servicios de salud mental y las intervenciones de actividad física en comunidades de fe.</p>
+        </div>
+        <div class="research-card reveal">
+          <span class="research-icon">◎</span>
+          <h3>Policía y justicia penal</h3>
+          <p>Efectos de la actividad policial sobre el crimen, encarcelamiento y regulación de los mercados de cannabis de uso adulto, con recomendaciones para gobiernos estatales y locales en Estados Unidos.</p>
+        </div>
+      </div>
+      <div class="dissertation-banner reveal">
+        <div>
+          <h3>Tesis doctoral</h3>
+          <p>Tres ensayos sobre mercados ilegales de cannabis</p>
+        </div>
+        <span style="white-space:normal;text-align:right">Pardee RAND Graduate School · Septiembre de 2026<br>Comité: Beau Kilmer, Rosanna Smart, Vanda Felbab-Brown</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">02</span>
+        <h2 class="section-title">Publicaciones</h2>
+        <div class="section-rule"></div>
+      </div>
+      <div class="pub-filter reveal">
+        <button class="active" data-filter="all">Todas</button>
+        <button data-filter="journal">Artículos</button>
+        <button data-filter="report">Reportes</button>
+        <button data-filter="working">Documentos de trabajo</button>
+        <button data-filter="commentary">Divulgación</button>
+      </div>
+      <div class="pub-list">
+
+        <div class="pub-item reveal" data-type="working">
+          <span class="pub-year">En proceso</span>
+          <div>
+            <span class="pub-badge working">Documento de trabajo</span>
+            <p class="pub-title">Sizing the Mexican Cannabis Market: Insights from Balancing Probability-Based and Convenience Surveys</p>
+            <p class="pub-authors"><strong>Pérez-Dávila S</strong>, Robbins M, Kilmer B.</p>
+            <p class="pub-journal">Job market paper</p>
+          </div>
+        </div>
+
+        <div class="pub-item reveal" data-type="working">
+          <span class="pub-year">En proceso</span>
+          <div>
+            <span class="pub-badge working">Documento de trabajo</span>
+            <p class="pub-title">From Prohibition to Partial Legality: Organizational Forms and Transition Barriers in Mexican Weed Players</p>
+            <p class="pub-authors"><strong>Pérez-Dávila S</strong>, Anguiano J, Snapp Z, Ospina-Escobar A.</p>
+            <p class="pub-journal">Documento de trabajo</p>
+          </div>
+        </div>
+
+        <div class="pub-item reveal" data-type="working">
+          <span class="pub-year">En proceso</span>
+          <div>
+            <span class="pub-badge working">Documento de trabajo</span>
+            <p class="pub-title">Farewell My Dear Dealer: Characteristics of Californians Still Purchasing Illegal Cannabis</p>
+            <p class="pub-authors"><strong>Pérez-Dávila S</strong>, Kilmer B, Caulkins JP.</p>
+            <p class="pub-journal">Trabajo en proceso</p>
+          </div>
+        </div>
+
+        <div class="pub-item reveal" data-type="journal">
+          <span class="pub-year">2026</span>
+          <div>
+            <span class="pub-badge">Artículo arbitrado</span>
+            <p class="pub-title"><a href="https://doi.org/10.3389/frhs.2026.1886937" target="_blank" rel="noopener">Organizational resilience in Puerto Rico's primary care clinics: absorbing, adapting, and transforming under stress</a></p>
+            <p class="pub-authors">Alvarado G, <strong>Pérez-Dávila S</strong>, Mendoza-Graf A, Lara M, Castro G, Ríos I, Torres-Cintrón M, Timbie J.</p>
+            <p class="pub-journal">Frontiers in Health Services, 6, 1886937</p>
+          </div>
+        </div>
+
+        <div class="pub-item reveal" data-type="journal">
+          <span class="pub-year">2026</span>
+          <div>
+            <span class="pub-badge">Artículo arbitrado</span>
+            <p class="pub-title"><a href="https://doi.org/10.1123/jpah.2025-0673" target="_blank" rel="noopener">Multilevel Predictors of Intervention Uptake and Postintervention Physical Activity Behaviors Among Churchgoing Latino Adults</a></p>
+            <p class="pub-authors">Perez LG, Seelam R, Cohen DA, Han B, Castro G, Arredondo EM, <strong>Pérez-Dávila S</strong>, Derose KP.</p>
+            <p class="pub-journal">Journal of Physical Activity and Health</p>
+          </div>
+        </div>
+
+        <div class="pub-item reveal" data-type="report">
+          <span class="pub-year">2026</span>
+          <div>
+            <span class="pub-badge report">Reporte de investigación</span>
+            <p class="pub-title"><a href="https://www.niskanencenter.org/a-policy-playbook-for-building-and-fixing-adult-use-cannabis-markets/" target="_blank" rel="noopener">A Policy Playbook for Building and Fixing Adult-Use Cannabis Markets</a></p>
+            <p class="pub-authors"><strong>Pérez-Dávila S</strong>, Iliff C, Hahn R.</p>
+            <p class="pub-journal">Niskanen Center</p>
+          </div>
+        </div>
+
+        <div class="pub-item reveal" data-type="report">
+          <span class="pub-year">2026</span>
+          <div>
+            <span class="pub-badge report">Reporte de investigación</span>
+            <p class="pub-title"><a href="https://www.niskanencenter.org/washington-dc-crime-decline-and-its-lessons-for-american-policing/" target="_blank" rel="noopener">Washington, D.C.'s Crime Decline and Its Lessons for American Policing</a></p>
+            <p class="pub-authors">Battistin E, Hahn R, <strong>Pérez-Dávila S</strong>, Sun B.</p>
+            <p class="pub-journal">Niskanen Center</p>
+          </div>
+        </div>
+
+        <div class="pub-item reveal" data-type="journal">
+          <span class="pub-year">2025</span>
+          <div>
+            <span class="pub-badge">Artículo arbitrado</span>
+            <p class="pub-title"><a href="https://doi.org/10.1080/00952990.2025.2504147" target="_blank" rel="noopener">Historical and Contextual Variation in Daily Opioid Consumption Rates: Implications for Supply Control, Service Delivery, and Research</a></p>
+            <p class="pub-authors">Caulkins JP, <strong>Pérez-Dávila S</strong>, Kilmer B, Poser J, Reuter P.</p>
+            <p class="pub-journal">The American Journal of Drug and Alcohol Abuse, 51(5), 539–562</p>
+          </div>
+        </div>
+
+        <div class="pub-item reveal" data-type="report">
+          <span class="pub-year">2024</span>
+          <div>
+            <span class="pub-badge report">Reporte de investigación</span>
+            <p class="pub-title">Applying Women, Peace, and Security Considerations to a Cross-Border Disaster Response: A Mexico Case Study</p>
+            <p class="pub-authors">Chindea I, Fleming J, <strong>Pérez-Dávila S</strong>, Thompson N.</p>
+            <p class="pub-journal">RAND Corporation, DRR-A2438-2</p>
+          </div>
+        </div>
+
+        <div class="pub-item reveal" data-type="journal">
+          <span class="pub-year">2023</span>
+          <div>
+            <span class="pub-badge">Artículo arbitrado</span>
+            <p class="pub-title"><a href="https://doi.org/10.1093/haschl/qxad033" target="_blank" rel="noopener">Access challenges for patients with limited English proficiency: a secret-shopper study of in-person and telehealth behavioral health services in California safety-net clinics</a></p>
+            <p class="pub-authors">Uscher-Pines L, Kapinos K, Rodriguez C, <strong>Pérez-Dávila S</strong>, et al.</p>
+            <p class="pub-journal">Health Affairs Scholar, 1(3)</p>
+          </div>
+        </div>
+
+        <div class="pub-item reveal" data-type="journal">
+          <span class="pub-year">2023</span>
+          <div>
+            <span class="pub-badge">Artículo arbitrado</span>
+            <p class="pub-title">Nine Insights from Ten Years of Legal Cannabis for Nonmedical Purposes</p>
+            <p class="pub-authors">Kilmer B, <strong>Pérez-Dávila S</strong>.</p>
+            <p class="pub-journal">Clinical Therapeutics, 45(6)</p>
+          </div>
+        </div>
+
+        <div class="pub-item reveal" data-type="report">
+          <span class="pub-year">2023</span>
+          <div>
+            <span class="pub-badge report">Reporte de investigación</span>
+            <p class="pub-title">Base de datos sobre notas periodísticas acerca de violencia criminal en México</p>
+            <p class="pub-authors">Atuesta LH, <strong>Pérez-Dávila S</strong>, Lara Ramírez M.</p>
+            <p class="pub-journal">Programa de Política de Drogas, CIDE</p>
+          </div>
+        </div>
+
+        <div class="pub-item reveal" data-type="report">
+          <span class="pub-year">2021</span>
+          <div>
+            <span class="pub-badge report">Reporte de investigación</span>
+            <p class="pub-title">Presencia de los grupos criminales y de las fuerzas de seguridad en el contexto de la pandemia por COVID-19</p>
+            <p class="pub-authors">Atuesta LH, <strong>Pérez-Dávila S</strong>.</p>
+            <p class="pub-journal">Programa de Política de Drogas, CIDE</p>
+          </div>
+        </div>
+
+        <div class="pub-item reveal" data-type="commentary">
+          <span class="pub-year">2021</span>
+          <div>
+            <span class="pub-badge commentary">Divulgación</span>
+            <p class="pub-title">Efectos de covid-19 en el mercado de drogas en México</p>
+            <p class="pub-authors"><strong>Pérez-Dávila S</strong>, Pérez-Ricart C.</p>
+            <p class="pub-journal">Revista Nexos</p>
+          </div>
+        </div>
+
+        <div class="pub-item reveal" data-type="commentary">
+          <span class="pub-year">2021</span>
+          <div>
+            <span class="pub-badge commentary">Divulgación</span>
+            <p class="pub-title">El combate a la delincuencia organizada durante el último año</p>
+            <p class="pub-authors"><strong>Pérez-Dávila S</strong>, Pocoroba A.</p>
+            <p class="pub-journal">Revista Nexos</p>
+          </div>
+        </div>
+
+        <div class="pub-item reveal" data-type="commentary">
+          <span class="pub-year">2021</span>
+          <div>
+            <span class="pub-badge commentary">Divulgación</span>
+            <p class="pub-title">Más allá del tráfico de drogas: la diversificación del crimen organizado</p>
+            <p class="pub-authors"><strong>Pérez-Dávila S</strong>.</p>
+            <p class="pub-journal">Revista Nexos</p>
+          </div>
+        </div>
+
+        <div class="pub-item reveal" data-type="report">
+          <span class="pub-year">2020</span>
+          <div>
+            <span class="pub-badge report">Reporte de investigación</span>
+            <p class="pub-title">El crimen organizado y la violencia en San Luis Potosí</p>
+            <p class="pub-authors"><strong>Pérez-Dávila S</strong>.</p>
+            <p class="pub-journal">En <em>Los costos del punitivismo</em>. CIDE</p>
+          </div>
+        </div>
+
+        <div class="pub-item reveal" data-type="journal">
+          <span class="pub-year">2017</span>
+          <div>
+            <span class="pub-badge">Artículo arbitrado</span>
+            <p class="pub-title"><a href="https://doi.org/10.1007/s12117-017-9301-z" target="_blank" rel="noopener">Fragmentation and Cooperation: The Evolution of Organized Crime in Mexico</a></p>
+            <p class="pub-authors">Atuesta LH, <strong>Pérez-Dávila S</strong>.</p>
+            <p class="pub-journal">Trends in Organized Crime, 1–27</p>
+          </div>
+        </div>
+
+        <div class="pub-item reveal" data-type="report">
+          <span class="pub-year">2017</span>
+          <div>
+            <span class="pub-badge report">Reporte de investigación</span>
+            <p class="pub-title">Are Apprenticeships Programs Effective? Lessons for Latin America and the Caribbean</p>
+            <p class="pub-authors">Novella R, <strong>Pérez-Dávila S</strong>.</p>
+            <p class="pub-journal">Publicaciones del Banco Interamericano de Desarrollo</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- POLICY WORK -->
+  <section id="policy">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">03</span>
+        <h2 class="section-title">Trayectoria y afiliaciones</h2>
+        <div class="section-rule"></div>
+      </div>
+      <div class="affil-grid">
+        <div class="affil-card reveal">
+          <h3>CIDE</h3>
+          <p class="role">Profesora Investigadora Titular, División de Administración Pública</p>
+          <p>Investigación sobre políticas públicas basadas en evidencia, mercados ilegales y seguridad. Docencia en los programas de licenciatura y posgrado del CIDE.</p>
+          <p class="dates">Diciembre de 2026 – a la fecha · Ciudad de México</p>
+        </div>
+        <div class="affil-card reveal">
+          <h3>Niskanen Center</h3>
+          <p class="role">Investigadora asociada</p>
+          <p>Investigación sobre mercados ilegales de cannabis, encarcelamiento y los efectos de la policía sobre el crimen. Autora principal de una guía sobre la regulación de mercados de cannabis de uso adulto y coautora de un estudio sobre la caída del crimen en Washington, D.C.</p>
+          <p class="dates">Noviembre de 2025 – a la fecha</p>
+        </div>
+        <div class="affil-card reveal">
+          <h3>Corporación RAND</h3>
+          <p class="role">Investigadora asistente de políticas</p>
+          <p>Dirigí investigación sobre el tamaño y la estructura de los mercados ilegales de cannabis en California y México. Participé en estudios sobre consumo de opioides, políticas de armas de fuego y acceso a servicios de salud mental. Realicé entrevistas y encuestas probabilísticas en español.</p>
+          <p class="dates">Octubre de 2021 – 2026 · Santa Mónica, California</p>
+        </div>
+        <div class="affil-card reveal">
+          <h3>Programa de Política de Drogas, CIDE</h3>
+          <p class="role">Coordinadora ejecutiva, investigadora y profesora asociada</p>
+          <p>Coordiné el programa y su equipo de 10 personas, administré fondos externos y coordiné el Diplomado de Política de Drogas, Salud y Derechos Humanos. Publiqué investigación sobre política de drogas, crimen organizado y violencia en México.</p>
+          <p class="dates">Diciembre de 2018 – septiembre de 2021 · Aguascalientes, México</p>
+        </div>
+        <div class="affil-card reveal">
+          <h3>Banco Interamericano de Desarrollo</h3>
+          <p class="role">Especialista, analista y consultora independiente de M&amp;E</p>
+          <p>Diseñé análisis costo-beneficio, matrices de resultados, líneas de base y planes de M&amp;E para programas de formación de habilidades, seguridad social y facilitación comercial en el Caribe, Centroamérica y México. Apoyé el diálogo de políticas sobre mercados laborales y reforma de seguridad social en República Dominicana, Bahamas y México.</p>
+          <p class="dates">2010 – 2016 · 2017 – a la fecha (consultora) · América Latina y el Caribe</p>
+        </div>
+        <div class="affil-card reveal">
+          <h3>Revista Nexos</h3>
+          <p class="role">Editora del blog Paz y Seguridad</p>
+          <p>Edité y escribí en uno de los principales blogs de política pública sobre seguridad y crimen organizado en México, que acerca la investigación académica a tomadores de decisiones y al público en general.</p>
+          <p class="dates">2022 – febrero de 2026</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEACHING -->
+  <section id="teaching">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">04</span>
+        <h2 class="section-title">Docencia</h2>
+        <div class="section-rule"></div>
+      </div>
+      <div class="teaching-grid">
+        <div class="teaching-block reveal">
+          <h3>Pardee RAND Graduate School</h3>
+          <div class="course-item">
+            <p class="course-title">Estadística avanzada</p>
+            <p class="course-meta">Asistente de docencia · Primavera 2023</p>
+          </div>
+        </div>
+        <div class="teaching-block reveal">
+          <h3>CIDE</h3>
+          <div class="course-item">
+            <p class="course-title">Economía pública</p>
+            <p class="course-meta">Profesora · Otoño 2019 y otoño 2020 · Licenciatura</p>
+          </div>
+          <div class="course-item">
+            <p class="course-title">Metodologías de evaluación para políticas de drogas</p>
+            <p class="course-meta">Profesora · Enero 2020 y 2021 · Diplomado</p>
+          </div>
+          <div class="course-item">
+            <p class="course-title">Política de cannabis en Estados Unidos</p>
+            <p class="course-meta">Profesora · Enero 2023 y 2024 · Diplomado</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TALKS -->
+  <section id="talks">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">05</span>
+        <h2 class="section-title">Ponencias y servicio</h2>
+        <div class="section-rule"></div>
+      </div>
+      <div class="teaching-grid">
+        <div class="teaching-block reveal">
+          <h3>Conferencias</h3>
+          <div class="course-item">
+            <p class="course-title">Estimación del consumo y gasto en la cannabis en México</p>
+            <p class="course-meta">III Conferencia REDESDAL · Bogotá · Octubre de 2025</p>
+          </div>
+          <div class="course-item">
+            <p class="course-title">Estimation of the Mexican Cannabis Market</p>
+            <p class="course-meta">ISSDP · Mánchester, Reino Unido · Junio de 2025</p>
+          </div>
+          <div class="course-item">
+            <p class="course-title">Farewell my dear dealer? Characterization of the illegal cannabis market in California</p>
+            <p class="course-meta">ISSDP · Lovaina, Bélgica · Junio de 2023</p>
+          </div>
+          <div class="course-item">
+            <p class="course-title">Characterizing the legal and illegal cannabis market in California</p>
+            <p class="course-meta">UCLA Center for Cannabis &amp; Cannabinoids Symposium · Octubre de 2022</p>
+          </div>
+          <div class="course-item">
+            <p class="course-title">Mapeando la expansión de grupos del crimen organizado en San Luis Potosí (2013–2020)</p>
+            <p class="course-meta">LASA · Virtual · Mayo de 2022</p>
+          </div>
+        </div>
+        <div class="teaching-block reveal">
+          <h3>Dictaminación y labor editorial</h3>
+          <div class="course-item">
+            <p class="course-title">Clinical Therapeutics</p>
+            <p class="course-meta">Dictaminadora · 2024</p>
+          </div>
+          <div class="course-item">
+            <p class="course-title">International Journal of Drug Policy</p>
+            <p class="course-meta">Dictaminadora · 2023</p>
+          </div>
+          <div class="course-item">
+            <p class="course-title">Paz y Seguridad, Revista Nexos</p>
+            <p class="course-meta">Editora · 2022 – febrero de 2026</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-name">Y. Samantha Pérez-Dávila</p>
+    <div class="footer-links">
+      <a href="mailto:samanthapdavila@gmail.com">Correo</a>
+      <a href="https://www.linkedin.com/in/samantha-perez-davila/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://scholar.google.com/citations?user=JkbK9OYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="../CV_PerezDavila_academic_ES.pdf">CV</a>
+    </div>
+  </footer>
+
+  <script>
+    // Publication filter
+    document.querySelectorAll('.pub-filter button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pub-filter button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.pub-item').forEach(item => {
+          item.classList.toggle('hidden', filter !== 'all' && item.dataset.type !== filter);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
